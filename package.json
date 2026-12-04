@@ -1,7 +1,7 @@
 {
   "name": "ahmed-smart-whatsapp-bot",
   "version": "2.0.0",
-  "description": "Advanced AI WhatsApp Assistant powered by Gemini",
+  "description": "Advanced AI WhatsApp Assistant",
   "main": "index.js",
   "scripts": {
     "start": "node index.js"
@@ -10,10 +10,10 @@
     "node": ">=20.0.0"
   },
   "dependencies": {
-    "@google/genai": "^0.1.1",
-    "@whiskeysockets/baileys": "^6.7.9",
-    "express": "^4.21.1",
-    "pino": "^9.5.0",
-    "qrcode": "^1.5.4"
+    "@google/genai": "latest",
+    "@whiskeysockets/baileys": "6.7.9",
+    "express": "4.21.1",
+    "pino": "9.5.0",
+    "qrcode": "1.5.4"
   }
 }
