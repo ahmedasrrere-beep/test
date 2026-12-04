@@ -1,13 +1,19 @@
 FROM node:20-slim
 
-# تثبيت أداة git المطلوبة لمكتبات واتساب
-RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+# تثبيت أدوات النظام المطلوبة لبناء الحزم والتعامل مع Git
+RUN apt-get update && apt-get install -y \
+    git \
+    python3 \
+    make \
+    g++ \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm install --legacy-peer-deps
+# تثبيت المكتبات مع طباعة الأخطاء فقط لو وجدت
+RUN npm install --legacy-peer-deps --loglevel=error
 
 COPY . .
 
