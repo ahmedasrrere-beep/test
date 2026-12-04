@@ -1,18 +1,17 @@
 FROM node:20-slim
 
+# تثبيت أداة git المطلوبة لمكتبات واتساب
+RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
-# نسخ ملفات الحزم أولاً لتسريع البناء
 COPY package*.json ./
 
-# تثبيت المكتبات الرسمية
 RUN npm install --legacy-peer-deps
 
-# نسخ باقي ملفات المشروع
 COPY . .
 
-# إنشاء مجلد لحفظ جلسة واتساب
-RUN mkdir -p /app/auth_info
+RUN mkdir -p /app/auth_info /app/bot_data
 
 EXPOSE 3000
 
